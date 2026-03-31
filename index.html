@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Vishnu Jewels – Trusted Jewellery Store in Nehrugram, Dehradun</title>
+  <meta name="description" content="Shri Vishnu Jewels – Elegant gold jewellery, honest pricing, and friendly service in Nehrugram, Dehradun. Shop gold jewellery, bridal sets, bangles, and mangalsutra." />
+  <meta property="og:title" content="Shri Vishnu Jewels – Traditional & Modern Jewellery" />
+  <meta property="og:description" content="Trusted jewellery store in Nehrugram, Dehradun. Discover our collection of pure gold and bridal sets." />
+  <meta property="og:image" content="jewellery_hero_bg.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Smooth Scroll & Animation Libs -->
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@10.17.0/dist/motion.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #dfc888; /* More metallic gold */
+      --gold-light: #f6e6b8;
+      --gold-pale: #fffbf2;
+      --gold-dim: #947a4d;
+      --gold-gradient: linear-gradient(135deg, #947a4d 0%, #dfc888 45%, #f6e6b8 50%, #dfc888 55%, #947a4d 100%);
+      --black: #080808;
+      --black2: #0e0e0e;
+      --black3: #151515;
+      --black4: #1c1c1c;
+      --white: #fffdf9;
+      --text-muted: rgba(255,253,249,0.55);
+      --radius: 2px; /* Sharper, more modern luxury radius */
+      --transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── NOISE OVERLAY (ULTRA PREMIUM TOUCH) ─── */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://grainy-gradients.vercel.app/noise.svg');
+      opacity: 0.05;
+      z-index: 5000;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gold);
+      transform-origin: 0%;
+      z-index: 2000;
+      transform: scaleX(0);
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black2); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      transition: background var(--transition), padding var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(16px);
+      padding: 12px 5%;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav-logo span {
+      font-size: 0.55rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      opacity: 1 !important;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--gold); border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%; 
+      height: 110%; /* Crops bottom to hide watermark */
+      object-fit: cover;
+      object-position: center top; 
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background-image: url('jewellery_hero_bg.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10,10,10,0.50) 0%,
+        rgba(10,10,10,0.25) 40%,
+        rgba(10,10,10,0.80) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 780px;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 100px;
+      padding: 7px 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeInDown 0.8s ease both;
+    }
+    .hero-badge::before {
+      content: '✨';
+      font-size: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 20px;
+      animation: fadeInUp 0.9s ease 0.1s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      animation: fadeInUp 0.9s ease 0.2s both;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(249,245,238,0.6);
+      margin-bottom: 40px;
+      animation: fadeInUp 0.9s ease 0.3s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s ease 0.4s both;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: var(--black);
+      box-shadow: 0 10px 40px rgba(148,122,77,0.15);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-gold:hover { 
+      box-shadow: 0 15px 50px rgba(148,122,77,0.3);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(249,245,238,0.35);
+    }
+    .btn-outline:hover {
+      background: rgba(249,245,238,0.08);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover { box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+
+    /* ─── DIVIDER ─── */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 auto 48px;
+      max-width: 200px;
+    }
+    .gold-divider::before, .gold-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+    .gold-divider span { font-size: 1.2rem; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 100px 5%; }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    /* ─── SHIMMER ANIMATION ─── */
+    .shimmer-text {
+      background: linear-gradient(120deg, rgba(223,200,136,0) 20%, rgba(255,255,255,0.4) 50%, rgba(223,200,136,0) 80%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 4s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 10000;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .cursor-dot { width: 6px; height: 6px; background: var(--gold); }
+    .cursor-ring {
+      width: 40px; height: 40px;
+      border: 1px solid var(--gold);
+      margin: -17px 0 0 -17px;
+      mix-blend-mode: exclusion;
+    }
+    body:hover .cursor-dot, body:hover .cursor-ring { opacity: 1; }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 24px;
+      text-wrap: balance; /* Modern premium typography */
+    }
+    .section-title span { color: var(--gold); font-style: italic; }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--black2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-image img {
+      width: 100%; border-radius: var(--radius);
+      display: block;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+    }
+    .about-image::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(var(--radius) + 1px);
+      background: linear-gradient(135deg, var(--gold-dim), transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── COLLECTION ─── */
+    #collection { background: var(--black); }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .collection-card {
+      background: var(--black3);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      group: true;
+    }
+    .collection-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.12);
+    }
+
+    .card-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .card-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .collection-card:hover .card-image img { transform: scale(1.08); }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.85) 100%);
+    }
+
+    .card-body { padding: 22px; }
+    .card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .card-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      padding: 8px 18px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .card-btn:hover { background: var(--gold); color: var(--black); }
+
+    /* ─── TRUST ─── */
+    #trust {
+      background: var(--black2);
+      text-align: center;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .trust-card {
+      background: var(--black3);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .trust-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-4px);
+    }
+
+    .trust-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .trust-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .trust-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    .trust-tagline {
+      margin-top: 56px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ─── LOCATION ─── */
+    #location { background: var(--black); }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .location-info h2 { margin-bottom: 24px; }
+    .location-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .location-detail-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .location-detail p, .location-detail a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .location-detail a:hover { color: var(--gold); }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      border: 1px solid rgba(201,168,76,0.15);
+      height: 340px;
+      background: var(--black3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .map-embed iframe { width: 100%; height: 100%; border: none; border-radius: var(--radius); }
+
+    /* ─── FINAL CTA ─── */
+    #cta {
+      background: linear-gradient(135deg, #0d0a02 0%, #1a1200 50%, #0a0a0a 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta .section-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+    #cta p {
+      max-width: 520px;
+      margin: 0 auto 40px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    #cta .hero-btns { justify-content: center; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 40px 5%;
+      text-align: center;
+    }
+    footer .nav-logo { margin: 0 auto 16px; display: inline-flex; }
+    footer p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+
+    /* ─── FLOATING WA BUTTON ─── */
+    #wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 100px;
+      padding: 14px 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+      overflow: hidden;
+    }
+    #wa-float:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.55);
+    }
+    #wa-float .wa-icon { font-size: 1.3rem; }
+    #wa-float .wa-text { white-space: nowrap; }
+
+    /* ─── ANIMATIONS ─── */
+    [data-motion] { opacity: 0; }
+    
+    .glow-on-hover {
+      position: relative;
+    }
+    .glow-on-hover::after {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-on-hover:hover::after { opacity: 1; }
+
+    /* ─── PARTICLES ─── */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .close-menu {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--gold);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-image { order: -1; }
+
+      .location-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      section { padding: 72px 5%; }
+
+      #wa-float .wa-text { display: none; }
+      #wa-float { padding: 16px; border-radius: 50%; }
+    }
+
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    Shri Vishnu Jewels
+    <span>Nehrugram, Dehradun</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#trust">Why Us</a></li>
+    <li><a href="#location">Visit Us</a></li>
+    <li><a href="https://wa.me/919259295051?text=नमस्ते%20Shri%20Vishnu%20Jewels!%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20inquire%20about%20your%20jewellery%20designs." target="_blank" class="nav-cta">WhatsApp Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <span class="close-menu" id="close-menu">✕</span>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#team" onclick="closeMobileMenu()">Our Team</a>
+  <a href="#collection" onclick="closeMobileMenu()">Collection</a>
+  <a href="#trust" onclick="closeMobileMenu()">Why Us</a>
+  <a href="#location" onclick="closeMobileMenu()">Visit Us</a>
+  <a href="https://wa.me/919259295051?text=नमस्ते!%20I%20am%20interested%20in%20your%20jewellery%20collections." target="_blank" onclick="closeMobileMenu()">WhatsApp Us</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <!-- Video background – replace src with an actual jewellery video URL/file -->
+  <video class="hero-bg-video" autoplay muted loop playsinline
+    poster="jewellery_hero_bg.png"
+    onerror="this.style.display='none'">
+    <source src="jewellery.mp4#t=14,85" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay"></div>
+  <canvas class="hero-particles" id="particleCanvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-badge">✨ Now Available Online</div>
+
+    <h1 class="hero-title" data-split>
+      Trusted Jewellery Store<br />
+      in <em style="font-style:italic; color:var(--gold);">Nehrugram, Dehradun</em>
+    </h1>
+
+    <p class="hero-sub">
+      Elegant Gold Jewellery &nbsp;•&nbsp; Honest Pricing &nbsp;•&nbsp; Friendly Service
+    </p>
+    <p class="hero-tagline">
+      A place where trust meets beautiful craftsmanship
+    </p>
+
+    <div class="hero-btns">
+      <a href="tel:+919259295051" class="btn btn-gold" id="hero-call-btn">
+        📞 Call Now
+      </a>
+      <a href="https://wa.me/919259295051?text=नमस्ते%20Shri%20Vishnu%20Jewels!%20I%20saw%20your%20website%20and%20would%20like%20to%20chat%20about%20your%20latest%20jewellery%20designs." target="_blank" class="btn btn-whatsapp" id="hero-wa-btn">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INFINITE TICKER (MARQUEE) ═══ -->
+<div class="infinite-ticker" style="background: var(--black2); border-top: 1px solid rgba(223,200,136,0.1); border-bottom: 1px solid rgba(223,200,136,0.1); padding: 22px 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; position: relative; z-index: 10;">
+  <div class="ticker-track" style="display: inline-flex; animation: scroll-ticker 45s linear infinite;">
+    <!-- Set 1 -->
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ BIS Hallmarked Gold</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Designer Bridal Sets</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Custom Jewellery Design</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Ethical Sourcing</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Expert Polishing & Repair</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Secure Buy-Back Scheme</span>
+    <!-- Set 2 (for seamless loop) -->
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ BIS Hallmarked Gold</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Designer Bridal Sets</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Custom Jewellery Design</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Ethical Sourcing</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Expert Polishing & Repair</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 45px; display: flex; align-items: center; font-weight: 500;">❖ Secure Buy-Back Scheme</span>
+  </div>
+</div>
+
+<style>
+  @keyframes scroll-ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-tag">Our Story</span>
+        <h2 class="section-title">About <span>Shri Vishnu Jewels</span></h2>
+        <div class="gold-divider"><span>❖</span></div>
+        <p>
+          Shri Vishnu Jewels is a trusted local jewellery store located in Nehrugram, Dehradun. We are
+          known for our honest pricing, quality craftsmanship, and friendly customer service.
+        </p>
+        <p>
+          Whether you are buying jewellery for daily wear or special occasions, we ensure you get designs
+          that you love and trust. Our focus has always been simple — build long-term relationships
+          with customers through trust and quality.
+        </p>
+        <p>
+          Serving local customers with love, quality, and beautiful designs that stand the test of time.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Honest Pricing</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">BIS</span>
+            <span class="stat-label">Hallmarked Gold</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">★★★★★</span>
+            <span class="stat-label">Customer Trust</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-image reveal reveal-delay-2">
+        <img src="jewellery_hero_bg.png" alt="Shri Vishnu Jewels store interior with gold jewellery display" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
+<section id="team" style="background: var(--black3); padding: 120px 5%; position: relative; overflow: hidden;">
+  <!-- Subtle decorative circles -->
+  <div style="position: absolute; top: -10%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%); pointer-events: none;"></div>
+  
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 80px;">
+      <span class="section-tag">Trusted Faces</span>
+      <h2 class="section-title">Meet Our <span>Dedicated Team</span></h2>
+      <div class="gold-divider"><span>❖</span></div>
+    </div>
+    
+    <div class="team-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+      <div class="team-visual-wrapper glow-on-hover" style="position: relative;">
+        <!-- Frame effect -->
+        <div style="position: absolute; inset: -15px; border: 1px solid rgba(201,168,76,0.15); border-radius: var(--radius); z-index: 0; transform: rotate(-2deg);"></div>
+        <div style="position: relative; z-index: 1; border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.8);">
+          <img src="image.png" alt="Shri Vishnu Jewels team photo" style="width: 100%; display: block; filter: saturate(1.1) contrast(1.05);" loading="lazy" />
+          <!-- Accent overlay -->
+          <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,0.4) 0%, transparent 60%); pointer-events: none;"></div>
+        </div>
+      </div>
+      
+      <div class="team-info">
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 24px; font-weight: 600;">The Legacy of Shri Vishnu Jewels</h3>
+        <p style="color: var(--text-muted); line-height: 2; margin-bottom: 24px; font-size: 1.05rem;">
+          Led by our visionary founder, the team at Shri Vishnu Jewels is dedicated to bringing you the finest 
+          gold jewellery and craftsmanship. Every member of our family-run boutique shares a single vision: 
+          to provide Nehrugram and Dehradun with jewellery that is as honest as it is beautiful.
+        </p>
+        <p style="color: var(--text-muted); line-height: 2; margin-bottom: 40px; font-size: 1.05rem;">
+          Our shop owner and team stand behind every collection, ensuring each visitor receives personalized attention 
+          and expert guidance. We don't just sell jewellery; we build lifelong relationships through 
+          transparency, fair pricing, and pure quality.
+        </p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid rgba(201,168,76,0.15); padding-top: 40px;">
+          <div>
+            <div style="color: var(--gold); font-size: 1.8rem; margin-bottom: 8px;">◈</div>
+            <h4 style="color: var(--white); margin-bottom: 10px; font-size: 1.1rem; font-family: 'Cormorant Garamond', serif;">Personalized Service</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Face-to-face guidance for every purchase, from engagement rings to daily wear.</p>
+          </div>
+          <div>
+            <div style="color: var(--gold); font-size: 1.8rem; margin-bottom: 8px;">◈</div>
+            <h4 style="color: var(--white); margin-bottom: 10px; font-size: 1.1rem; font-family: 'Cormorant Garamond', serif;">Pure Authenticity</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Our team ensures every piece is BIS hallmarked and verified for absolute purity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COLLECTION ═══ -->
+<section id="collection">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 56px;">
+      <span class="section-tag reveal">Our Products</span>
+      <h2 class="section-title reveal reveal-delay-1">Our <span>Collection</span></h2>
+      <p class="reveal reveal-delay-2" style="color: var(--text-muted); max-width: 520px; margin: 0 auto; font-size:0.95rem; line-height:1.8;">
+        Explore our handpicked range of gold jewellery, crafted for every occasion and every budget.
+      </p>
+    </div>
+    <div class="collection-grid">
+
+      <div class="collection-card glow-on-hover">
+        <div class="card-image">
+          <img src="gold_jewellery_card.png" alt="Gold Jewellery" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <h3>Gold Jewellery</h3>
+          <p>Elegant and timeless gold designs for every occasion — from everyday wear to festivities.</p>
+          <a href="https://wa.me/919259295051?text=I%20am%20interested%20in%20Gold%20Jewellery%20designs.%20Please%20share%20your%20latest%20collection." target="_blank" class="card-btn">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="collection-card glow-on-hover">
+        <div class="card-image">
+          <img src="bridal_jewellery_card.png" alt="Bridal Jewellery" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <h3>Bridal Jewellery</h3>
+          <p>Make your special day unforgettable with exquisite wedding jewellery sets that sparkle.</p>
+          <a href="https://wa.me/919259295051?text=I%20am%20interested%20in%20Bridal%20Jewellery.%20Please%20share%20your%20latest%20wedding%20set%20designs." target="_blank" class="card-btn">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="collection-card glow-on-hover">
+        <div class="card-image">
+          <img src="bangles_card.png" alt="Bangles" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <h3>Bangles</h3>
+          <p>Traditional and modern bangles crafted with precision — for the classic and contemporary woman.</p>
+          <a href="https://wa.me/919259295051?text=I%20am%20interested%20in%20your%20Bangle%20collection.%20Please%20share%20the%20latest%20designs." target="_blank" class="card-btn">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="collection-card glow-on-hover">
+        <div class="card-image">
+          <img src="mangalsutra_card.png" alt="Mangalsutra" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <h3>Mangalsutra</h3>
+          <p>Symbol of love with stylish and meaningful designs — timeless bonds in every bead.</p>
+          <a href="https://wa.me/919259295051?text=I%20am%20interested%20in%20Mangalsutra%20designs.%20Please%20share%20your%20latest%20collection." target="_blank" class="card-btn">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST ═══ -->
+<section id="trust">
+  <div class="container">
+    <span class="section-tag reveal">Our Promise</span>
+    <h2 class="section-title reveal reveal-delay-1">Why Customers <span>Trust Us</span></h2>
+    <div class="trust-grid">
+      <div class="trust-card glow-on-hover">
+        <span class="trust-icon">⚖️</span>
+        <h3>Honest Pricing</h3>
+        <p>Transparent pricing with no hidden charges. What you see is what you pay — always.</p>
+      </div>
+      <div class="trust-card glow-on-hover">
+        <span class="trust-icon">💎</span>
+        <h3>Quality You Can Rely On</h3>
+        <p>Every piece of jewellery we sell meets the highest quality standards for purity and craftsmanship.</p>
+      </div>
+      <div class="trust-card glow-on-hover">
+        <span class="trust-icon">🤝</span>
+        <h3>Friendly Service</h3>
+        <p>We treat every customer like family. Our team is always here to guide you to the perfect jewellery.</p>
+      </div>
+      <div class="trust-card glow-on-hover">
+        <span class="trust-icon">✨</span>
+        <h3>Designs for Every Occasion</h3>
+        <p>From daily wear to bridal sets — we have designs for every celebration and budget.</p>
+      </div>
+    </div>
+    <p class="trust-tagline reveal">Your trust is our biggest strength</p>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" style="background: var(--black);">
+  <div class="container" style="max-width: 800px;">
+    <div style="text-align:center; margin-bottom: 56px;">
+      <span class="section-tag">Questions?</span>
+      <h2 class="section-title">Common <span>Inquiries</span></h2>
+      <div class="gold-divider"><span>❖</span></div>
+    </div>
+    
+    <div class="faq-accordion">
+      <div class="faq-item" style="border-bottom: 1px solid rgba(223,200,136,0.1); padding: 24px 0;">
+        <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); font-weight: 500;">Is your gold purity guaranteed?</h3>
+          <span class="faq-icon" style="color: var(--gold); transition: transform 0.3s;">+</span>
+        </div>
+        <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+          <p style="padding-top: 16px;">Absolutely. All our gold jewellery is BIS Hallmarked, ensuring the exact purity (22K or 18K) as specified. We provide certificates for all precious stones as well.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" style="border-bottom: 1px solid rgba(223,200,136,0.1); padding: 24px 0;">
+        <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); font-weight: 500;">Do you accept custom design orders?</h3>
+          <span class="faq-icon" style="color: var(--gold); transition: transform 0.3s;">+</span>
+        </div>
+        <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+          <p style="padding-top: 16px;">Yes, we specialize in custom-made jewellery. You can bring your own designs or work with our craftsmen to create a unique piece tailored to your vision and budget.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" style="border-bottom: 1px solid rgba(223,200,136,0.1); padding: 24px 0;">
+        <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); font-weight: 500;">What is your gold exchange policy?</h3>
+          <span class="faq-icon" style="color: var(--gold); transition: transform 0.3s;">+</span>
+        </div>
+        <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+          <p style="padding-top: 16px;">We offer competitive exchange rates for old gold. Our transparent testing process and market-linked pricing ensure you get the best value for your exchange towards new designs.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" style="border-bottom: 1px solid rgba(223,200,136,0.1); padding: 24px 0;">
+        <div class="faq-question" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); font-weight: 500;">Do you provide home delivery?</h3>
+          <span class="faq-icon" style="color: var(--gold); transition: transform 0.3s;">+</span>
+        </div>
+        <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+          <p style="padding-top: 16px;">For your security and convenience, we offer personalized local delivery in Nehrugram and surrounding areas for select purchases. Connect with us on WhatsApp to check eligibility.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION ═══ -->
+<section id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info reveal">
+        <span class="section-tag">Find Us</span>
+        <h2 class="section-title">Visit Our <span>Store</span></h2>
+        <div class="gold-divider"><span>❖</span></div>
+
+        <div class="location-detail">
+          <span class="location-detail-icon">📍</span>
+          <p>73VF+9VH Post Office, Near Vaishno Devi Mandir,<br />Nehrugram, Upper Nathanpur,<br />Dehradun, Uttarakhand</p>
+        </div>
+        <div class="location-detail">
+          <span class="location-detail-icon">📞</span>
+          <a href="tel:+919259295051">+91 92592 95051</a>
+        </div>
+        <div class="location-detail">
+          <span class="location-detail-icon">🕒</span>
+          <p>Open Daily &nbsp;|&nbsp; Timing as per store hours</p>
+        </div>
+        <div class="location-detail">
+          <span class="location-detail-icon">💬</span>
+          <a href="https://wa.me/919259295051?text=नमस्ते!%20I%20am%20looking%20to%20visit%20your%20store%20in%20Nehrugram.%20Please%20share%20your%20current%20timings." target="_blank">Chat with us on WhatsApp</a>
+        </div>
+
+        <p style="color:var(--text-muted); font-style:italic; margin: 20px 0 28px; font-size:0.9rem;">
+          "Visit our store for best designs in your area"
+        </p>
+
+        <a href="https://maps.google.com/?q=73VF+9VH+Nehrugram+Dehradun+Uttarakhand" target="_blank" class="btn btn-gold" id="directions-btn">
+          🗺️ Get Directions
+        </a>
+      </div>
+      <div class="map-embed reveal reveal-delay-2">
+        <iframe
+          src="https://maps.google.com/maps?q=Nehrugram,+Upper+Nathanpur,+Dehradun,+Uttarakhand&output=embed&z=15"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Shri Vishnu Jewels Location Map"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section id="cta">
+  <div class="container">
+    <span class="section-tag reveal">Get in Touch</span>
+    <h2 class="section-title reveal reveal-delay-1">
+      Looking for the <span>Perfect Jewellery?</span>
+    </h2>
+    <p class="reveal reveal-delay-2">
+      Visit our store or connect with us directly on WhatsApp for latest designs and enquiries.
+      We're always happy to help you find your perfect piece.
+    </p>
+    <div class="hero-btns reveal reveal-delay-3">
+      <a href="https://wa.me/919259295051?text=नमस्ते%20Shri%20Vishnu%20Jewels!%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20inquire%20about%20your%20jewellery%20designs." target="_blank" class="btn btn-whatsapp" id="cta-wa-btn">
+        💬 Chat on WhatsApp
+      </a>
+      <a href="tel:+919259295051" class="btn btn-outline" id="cta-call-btn">
+        📞 Call Us Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <a href="#hero" class="nav-logo" style="margin-bottom: 12px;">
+    Shri Vishnu Jewels
+    <span>Nehrugram, Dehradun</span>
+  </a>
+  <p>73VF+9VH, Near Vaishno Devi Mandir, Nehrugram, Dehradun, Uttarakhand</p>
+  <p style="margin-top: 16px; color: rgba(154,140,114,0.5);">© 2026 Shri Vishnu Jewels. All Rights Reserved.</p>
+</footer>
+
+<!-- ═══ FLOATING WHATSAPP ═══ -->
+<a href="https://wa.me/919259295051?text=नमस्ते%20Shri%20Vishnu%20Jewels!%20Please%20share%20your%20latest%20premium%20jewellery%20catalogue." target="_blank" id="wa-float" aria-label="Chat on WhatsApp">
+  <span class="wa-icon">🟢</span>
+  <span class="wa-text">WhatsApp Us</span>
+</a>
+
+<!-- ═══ JS ═══ -->
+<script>
+  const { animate, scroll, inView, stagger, spring } = Motion;
+
+  /* ── Smooth Scroll (Lenis) ── */
+  const lenis = new Lenis({
+    lerp: 0.08,
+    wheelMultiplier: 0.9,
+    gestureOrientation: 'vertical',
+    normalizeWheel: true,
+    smoothWheel: true
+  });
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  /* ── Scroll Progress ── */
+  const progressBar = document.createElement('div');
+  progressBar.id = 'scroll-progress';
+  document.body.appendChild(progressBar);
+
+  scroll((progress) => {
+    progressBar.style.transform = `scaleX(${progress})`;
+  });
+
+  /* ── Nav scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── Split Text Utility ── */
+  function splitText(el) {
+    const text = el.textContent;
+    el.textContent = '';
+    text.split('').forEach(char => {
+      const span = document.createElement('span');
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      span.className = 'char';
+      el.appendChild(span);
+    });
+  }
+
+  /* ── Hero Animations ── */
+  const heroTitle = document.querySelector('[data-split]');
+  if(heroTitle) {
+    splitText(heroTitle);
+    animate(".char", 
+      { opacity: [0, 1], y: [20, 0] }, 
+      { delay: stagger(0.04), duration: 0.8, easing: [0.22, 1, 0.36, 1] }
+    );
+  }
+
+  animate(".hero-badge", { opacity: [0, 1], y: [-20, 0] }, { duration: 1, easing: spring() });
+  animate(".hero-sub", { opacity: [0, 1], y: [20, 0] }, { delay: 0.5, duration: 1 });
+  animate(".hero-tagline", { opacity: [0, 1] }, { delay: 0.8, duration: 1.5 });
+  animate(".hero-btns", { opacity: [0, 1], y: [20, 0] }, { delay: 1, duration: 0.8 });
+
+  /* ── Section Entrance Animations ── */
+  inView("section .container", ({ target }) => {
+    animate(
+      target.querySelectorAll(".section-tag, .section-title, .gold-divider, p, .about-stats"),
+      { opacity: [0, 1], y: [40, 0] },
+      { delay: stagger(0.12), duration: 0.8, easing: [0.16, 1, 0.3, 1] }
+    );
+  }, { margin: "-10% 0px -10% 0px" });
+
+  /* ── Cards Stagger ── */
+  inView(".collection-grid", ({ target }) => {
+    animate(
+      target.querySelectorAll(".collection-card"),
+      { opacity: [0, 1], scale: [0.95, 1], y: [30, 0] },
+      { delay: stagger(0.15), duration: 0.7, easing: spring() }
+    );
+  });
+
+  inView(".trust-grid", ({ target }) => {
+    animate(
+      target.querySelectorAll(".trust-card"),
+      { opacity: [0, 1], y: [30, 0] },
+      { delay: stagger(0.1), duration: 0.6 }
+    );
+  });
+
+  /* ── Parallax Effects ── */
+  scroll(({ y }) => {
+    const aboutImg = document.querySelector('.about-image img');
+    if(aboutImg) aboutImg.style.transform = `translateY(${y.progress * 40}px)`;
+    
+    document.querySelectorAll('.card-image img').forEach(img => {
+       // Simple parallax on cards
+       img.style.transform = `scale(1.1) translateY(${(y.progress - 0.5) * 20}px)`;
+    });
+  });
+
+  /* ── Magnetic Buttons ── */
+  const magneticBtns = document.querySelectorAll('.btn-gold, .btn-whatsapp, .nav-cta');
+  magneticBtns.forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const { left, top, width, height } = btn.getBoundingClientRect();
+      const x = (e.clientX - left - width/2) * 0.35;
+      const y = (e.clientY - top - height/2) * 0.35;
+      animate(btn, { x, y }, { duration: 0.1 });
+    });
+    btn.addEventListener('mouseleave', () => {
+      animate(btn, { x: 0, y: 0 }, { easing: spring() });
+    });
+  });
+
+  /* ── Mobile menu ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenu = document.getElementById('close-menu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    animate(".mobile-menu a", { opacity: [0, 1], x: [-50, 0] }, { delay: stagger(0.1) });
+  });
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+  /* ── Hero Video Clipping (0:14 - 1:25) ── */
+  const heroVideo = document.querySelector('.hero-bg-video');
+  if(heroVideo) {
+    heroVideo.addEventListener('timeupdate', () => {
+      if(heroVideo.currentTime >= 85) {
+        heroVideo.currentTime = 14;
+      }
+    });
+    // Start at 14s initially
+    heroVideo.addEventListener('canplay', () => {
+      if(heroVideo.currentTime < 14) {
+        heroVideo.currentTime = 14;
+      }
+    }, { once: true });
+  }
+
+  /* ── Custom Cursor ── */
+  const cursorDot = document.createElement('div');
+  const cursorRing = document.createElement('div');
+  cursorDot.className = 'cursor-dot';
+  cursorRing.className = 'cursor-ring';
+  if(!window.matchMedia("(pointer: coarse)").matches) {
+    document.body.appendChild(cursorDot);
+    document.body.appendChild(cursorRing);
+
+    document.addEventListener('mousemove', (e) => {
+      animate(cursorDot, { x: e.clientX, y: e.clientY }, { duration: 0, easing: "linear" });
+      animate(cursorRing, { x: e.clientX, y: e.clientY }, { duration: 0.1, easing: "linear" });
+    });
+
+    document.querySelectorAll('a, button, .faq-question').forEach(el => {
+      el.addEventListener('mouseenter', () => animate(cursorRing, { scale: 1.5, borderColor: "rgba(223,200,136,0.8)" }));
+      el.addEventListener('mouseleave', () => animate(cursorRing, { scale: 1, borderColor: "rgba(223,200,136,1)" }));
+    });
+  }
+
+  /* ── FAQ Accordion ── */
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const parent = q.parentElement;
+      const answer = parent.querySelector('.faq-answer');
+      const icon = parent.querySelector('.faq-icon');
+      const isOpen = answer.style.maxHeight !== '0px' && answer.style.maxHeight !== '';
+      
+      // Close others
+      document.querySelectorAll('.faq-answer').forEach(a => a.style.maxHeight = '0px');
+      document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+      if(!isOpen) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(45deg)';
+      }
+    });
+  });
+
+  /* ── Particle canvas ── */
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = document.getElementById('hero').offsetHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  const particles = [];
+  const PARTICLE_COUNT = 65;
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.5,
+      speed: Math.random() * 0.4 + 0.1,
+      opacity: Math.random() * 0.3 + 0.1,
+      drift: (Math.random() - 0.5) * 0.3,
+    });
+  }
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,168,76,${p.opacity})`;
+      ctx.fill();
+      p.y -= p.speed;
+      p.x += p.drift;
+      if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+</script>
+
+</body>
+</html>
